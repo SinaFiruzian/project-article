@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>تمرین پایتون: مدیریت و فراخوانی اسامی</title>
+  <meta name="claude:search"
+    content="تمرین آموزشی برنامه‌نویسی پایتون درباره مدیریت و فراخوانی حداکثر ده اسم با لیست و حلقه while. شامل متن کامل توضیحات تمرین، کد پایتون رنگی و یک شبیه‌ساز ترمینال تعاملی که همان منطق برنامه را در مرورگر اجرا می‌کند. طراحی راست‌چین با ظاهر دفترچه راهنما و پنل کد.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    :root {
+      --bg: #f0f4ff;
+      --surface: rgba(255, 255, 255, .82);
+      --text: #24304a;
+      --muted: #77839e;
+      --primary: #7567f8;
+      --secondary: #55c9d8;
+      --border: rgba(130, 140, 190, .15);
+      --editor-bg: #171d32;
+      --shadow: 0 15px 45px rgba(71, 83, 145, .10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 55px 20px;
+      font-family: 'Vazirmatn', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 15%, #d9d5ff 0, transparent 25%),
+        radial-gradient(circle at 90% 80%, #c9f3f5 0, transparent 25%),
+        var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* حباب‌های پس‌زمینه */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(1px);
+    }
+
+    body::before {
+      width: 220px;
+      height: 220px;
+      background: rgba(117, 103, 248, .12);
+      top: 8%;
+      right: -80px;
+    }
+
+    body::after {
+      width: 300px;
+      height: 300px;
+      background: rgba(85, 201, 216, .13);
+      bottom: -120px;
+      left: -100px;
+    }
+
+    .page {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    /* سربرگ */
+    header {
+      text-align: center;
+      padding: 45px 25px;
+      margin-bottom: 30px;
+      border-radius: 35px;
+      background: linear-gradient(135deg, #7567f8, #8e82ff 60%, #55c9d8);
+      color: white;
+      box-shadow: 0 18px 40px rgba(117, 103, 248, .25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .12);
+    }
+
+    header::before {
+      width: 180px;
+      height: 180px;
+      top: -90px;
+      right: -35px;
+    }
+
+    header::after {
+      width: 130px;
+      height: 130px;
+      bottom: -75px;
+      left: 8%;
+    }
+
+    .kicker {
+      font-size: 13px;
+      opacity: .85;
+      margin: 0 0 12px;
+    }
+
+    header h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .sub {
+      font-size: 14px;
+      opacity: .9;
+      margin: 0;
+    }
+
+    /* محتوای آموزشی */
+    article {
+      background: var(--surface);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 30px;
+      padding: 35px;
+      box-shadow: var(--shadow);
+      line-height: 2.2;
+    }
+
+    article h2 {
+      font-size: 19px;
+      color: var(--primary);
+      margin: 25px 0 12px;
+      padding-right: 15px;
+      position: relative;
+    }
+
+    article h2:first-child {
+      margin-top: 0;
+    }
+
+    article h2::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 0 5px rgba(85, 201, 216, .13);
+    }
+
+    article p,
+    article li {
+      font-size: 14px;
+      color: #59657e;
+    }
+
+    article ul {
+      padding-right: 25px;
+    }
+
+    article li {
+      padding: 3px 0;
+    }
+
+    article li::marker {
+      color: var(--secondary);
+    }
+
+    .inline {
+      background: #eeedff;
+      color: #6e60e9;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .9em;
+    }
+
+    .rule {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9c8ee, transparent);
+      margin: 40px 0;
+    }
+
+    /* پنل‌های سورس و ترمینال */
+    .workbench {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      min-width: 0;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 15px 20px 0px rgb(71 83 145 / 27%);
+
+    }
+
+    .panel h3 {
+      margin: 0;
+      padding: 18px 22px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* پنل کد */
+    .code-panel {
+      background: #171d32;
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .code-panel h3 {
+      color: #fff;
+      background: #202943;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .code-panel pre {
+      margin: 0;
+      padding: 24px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      min-height: 420px;
+    }
+
+    .code-panel code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 2;
+      color: #d8e1ff;
+    }
+
+    /* ترمینال */
+    .term-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 20px;
+    }
+
+    .term-panel h3 {
+      color: var(--text);
+      background: #f7f7ff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal-output {
+      background: #171d32;
+      color: #c8f4e8;
+      padding: 22px;
+      min-height: 300px;
+      max-height: 300px;
+      flex: 1;
+      direction: rtl;
+      text-align: right;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    /* دکمه اجرا و ورودی */
+    .run-row {
+      padding: 18px;
+      background: #f7f7ff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .run-row button {
+      border: 0;
+      border-radius: 50px;
+      padding: 12px 22px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #7567f8, #55c9d8);
+      box-shadow: 0 7px 18px rgba(117, 103, 248, .22);
+      transition: .25s;
+    }
+
+    .run-row button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(117, 103, 248, .3);
+    }
+
+    .run-row button:active {
+      transform: scale(.97);
+    }
+
+    .run-row button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+      display: none;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      padding: 0;
+      border: 0;
+    }
+
+    .input-row[hidden] {
+      display: none;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+      border: 2px solid #e5e3ff;
+      background: white;
+      border-radius: 50px;
+      padding: 11px 17px;
+      outline: none;
+      font-family: 'Vazirmatn', sans-serif;
+      transition: .2s;
+    }
+
+    .input-row input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(117, 103, 248, .1);
+    }
+
+    .input-row button {
+      padding-inline: 25px;
+      white-space: nowrap;
+    }
+
+    /* توضیح پایین صفحه */
+    .note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+      margin: 25px auto 0;
+      max-width: 750px;
+    }
+
+
+    /* واکنش‌گرایی */
+    @media (max-width: 800px) {
+      body {
+        padding: 25px 14px;
+      }
+
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+
+      article {
+        padding: 25px 20px;
+      }
+
+      header {
+        padding: 35px 18px;
+      }
+
+      .code-panel pre {
+        min-height: 300px;
+      }
+
+      .terminal-output {
+        min-height: 280px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .input-row {
+        flex-direction: column;
+      }
+
+      .input-row button {
+        width: 100%;
+      }
+    }
+
+
+
+
+    .name-bubble {
+      position: fixed;
+
+      left: 50%;
+      top: 50%;
+
+      width: 145px;
+      height: 145px;
+
+      border-radius: 50%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 15px;
+      text-align: center;
+
+      color: white;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+
+      background:
+        linear-gradient(135deg, #9c8cff, #7567f8 55%, #55c9d8);
+
+      /* border: 2px solid rgba(255, 255, 255, .8); */
+
+      box-shadow:
+        inset -12px -15px 25px rgba(45, 35, 150, .2),
+        inset 8px 8px 20px rgba(255, 255, 255, .35),
+        0 15px 35px rgba(117, 103, 248, .3);
+
+      transform: translate(-50%, -50%);
+
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+
+      z-index: 99999;
+      will-change: left, top, transform;
+    }
+
+    .name-bubble:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header>
+      <p class="kicker">تمرین برنامه‌نویسی پایتون</p>
+      <h1>مدیریت و فراخوانی ۱۰ اسم</h1>
+      <p class="sub">توضیح کامل تمرین، کد اصلی و یک اجرای زنده از همان برنامه در ادامه آمده است.</p>
+      <!-- <span class="status">ظرفیت لیست در اجرای زنده: <b id="capCounter">۰ از ۱۰</b></span> -->
+    </header>
+
+    <article>
+      <h2>مقدمه</h2>
+      <p>در این تمرین هدف، طراحی یک برنامه ساده با زبان برنامه‌نویسی پایتون است که بتواند حداکثر ۱۰ اسم را از کاربر
+        دریافت و ذخیره کند. همچنین کاربر بتواند در هر زمان با وارد کردن شماره هر اسم، آن را فراخوانی کند.</p>
+
+      <h2>نحوه عملکرد برنامه</h2>
+      <p>در ابتدای برنامه یک لیست خالی با نام <code class="inline">names</code> ایجاد می‌کنیم. این لیست وظیفه نگهداری
+        اسم‌هایی را دارد که کاربر وارد می‌کند.</p>
+      <p>برای اینکه برنامه بتواند به‌صورت مداوم اجرا شود، از حلقه <code class="inline">while</code> استفاده شده است. در
+        هر بار اجرای حلقه، یک منو به کاربر نمایش داده می‌شود که شامل چهار گزینه است:</p>
+      <ul>
+        <li><b>اضافه کردن اسم:</b> با انتخاب این گزینه، برنامه ابتدا بررسی می‌کند که آیا تعداد اسم‌های ذخیره‌شده کمتر از
+          ۱۰ عدد است یا خیر. اگر ظرفیت خالی باشد، اسم جدید دریافت و با دستور <code class="inline">append()</code> به
+          لیست اضافه می‌شود.</li>
+        <li><b>فراخوانی اسم:</b> کاربر می‌تواند شماره اسم موردنظر خود را وارد کند. برنامه با استفاده از شماره واردشده،
+          اسم مربوطه را از لیست پیدا کرده و نمایش می‌دهد.</li>
+        <li><b>نمایش تمام اسامی:</b> با انتخاب این گزینه، تمام اسم‌هایی که تاکنون وارد شده‌اند به همراه شماره آن‌ها
+          نمایش داده می‌شوند.</li>
+        <li><b>خروج از برنامه:</b> با انتخاب این گزینه، دستور <code class="inline">break</code> اجرا شده و حلقه متوقف
+          می‌شود؛ در نتیجه برنامه به پایان می‌رسد.</li>
+      </ul>
+
+      <h2>دستورات و مفاهیم استفاده‌شده</h2>
+      <ul>
+        <li><code class="inline">list</code> برای ذخیره و نگهداری اسم‌ها استفاده می‌شود.</li>
+        <li><code class="inline">append()</code> برای اضافه کردن اسم جدید به انتهای لیست کاربرد دارد.</li>
+        <li><code class="inline">len()</code> تعداد اسم‌های موجود در لیست را مشخص می‌کند.</li>
+        <li><code class="inline">while</code> باعث می‌شود برنامه تا زمانی که کاربر قصد خروج ندارد، اجرا شود.</li>
+        <li><code class="inline">if</code> و <code class="inline">elif</code> برای بررسی انتخاب کاربر و اجرای دستورات
+          مربوط به هر گزینه استفاده می‌شوند.</li>
+        <li><code class="inline">for</code> برای پیمایش و نمایش تمام اسم‌های ذخیره‌شده کاربرد دارد.</li>
+        <li><code class="inline">break</code> برای متوقف کردن حلقه و خروج از برنامه استفاده می‌شود.</li>
+      </ul>
+
+      <h2>نتیجه‌گیری</h2>
+      <p>در این تمرین با استفاده از لیست‌ها و حلقه‌ها در زبان پایتون توانستیم برنامه‌ای طراحی کنیم که امکان ذخیره حداکثر
+        ۱۰ اسم و فراخوانی هرکدام را فراهم می‌کند.</p>
+      <p>این برنامه نمونه‌ای ساده از کاربرد لیست‌ها در برنامه‌نویسی است و نشان می‌دهد چگونه می‌توان اطلاعات را ذخیره
+        کرد، به آن‌ها دسترسی داشت و آن‌ها را مدیریت کرد.</p>
+    </article>
+
+    <hr class="rule">
+
+    <div class="workbench">
+      <div class="panel code-panel">
+        <h3>سورس کد پایتون</h3>
+        <pre><code id="codeblock"></code></pre>
+      </div>
+
+      <div class="panel term-panel">
+        <h3>اجرای زنده برنامه</h3>
+
+        <div id="output" class="terminal-output" role="log" aria-live="polite"></div>
+
+        <div class="run-row">
+          <button id="runBtn" type="button">▶ اجرای کد</button>
+
+          <div class="input-row" id="inputRow" hidden>
+            <input id="cmdInput" type="text" autocomplete="off" aria-label="ورودی برنامه">
+            <button id="sendBtn" type="button">ارسال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div id="nameBubble" class="name-bubble">
+    <span>خالق اثر:<br> سینا فیروزیان</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+  <script>
+    const PY_SOURCE = `names = []
+
+while True:
+    print("\\n----- مدیریت اسامی -----")
+    print("1. اضافه کردن اسم")
+    print("2. فراخوانی اسم")
+    print("3. نمایش تمام اسامی")
+    print("4. خروج\\n")
+
+    choice = input("انتخاب کنید:")
+
+    if choice == "1":
+        if len(names) < 10:
+            name = input("\\nاسم را وارد کنید: \\n")
+            names.append(name)
+            print("اسم با موفقیت اضافه شد.")
+        else:
+            print("ظرفیت لیست تکمیل شده است!")
+
+    elif choice == "2":
+        number = int(input("شماره اسم موردنظر را وارد کنید: "))
+
+        if 1 <= number <= len(names):
+            print("اسم موردنظر:", names[number - 1])
+        else:
+            print("شماره وارد شده معتبر نیست!")
+
+    elif choice == "3":
+        for i in range(len(names)):
+            print(i + 1, "-", names[i])
+
+    elif choice == "4":
+        print("برنامه بسته شد.")
+        break
+
+    else:
+        print("انتخاب نامعتبر است!")`;
+
+    function highlightPy(src) {
+      const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let out = esc(src);
+      const store = [];
+      const stash = html => { store.push(html); return '\u0000' + (store.length - 1) + '\u0001'; };
+      out = out.replace(/#.*$/gm, m => stash('<span class="com">' + m + '</span>'));
+      // out = out.replace(/('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g, m => stash('<span class="str">' + m + '</span>'));
+      out = out.replace(/\b(while|if|elif|else|for|in|break|True|False|None|def|return)\b/g, '<span class="kw">$1</span>');
+      out = out.replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+      out = out.replace(/\u0000(\d+)\u0001/g, (_, i) => store[Number(i)]);
+      return out;
+    }
+
+    document.getElementById('codeblock').innerHTML = highlightPy(PY_SOURCE);
+
+    const outputEl = document.getElementById('output');
+    const inputEl = document.getElementById('cmdInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const runBtn = document.getElementById('runBtn');
+    const inputRow = document.getElementById('inputRow');
+
+    let waitingInput = null;
+    let isRunning = false;
+
+    // نمایش خروجی پایتون
+    function writeOutput(text) {
+      outputEl.appendChild(document.createTextNode(text));
+      outputEl.scrollTop = outputEl.scrollHeight;
+    }
+
+    // دسترسی به فایل‌های کتابخانه پایتون
+    function builtinRead(filename) {
+      if (
+        Sk.builtinFiles === undefined ||
+        Sk.builtinFiles.files[filename] === undefined
+      ) {
+        throw new Error("File not found: " + filename);
+      }
+
+      return Sk.builtinFiles.files[filename];
+    }
+
+    // دریافت ورودی برای input()
+    function requestInput(prompt) {
+      writeOutput(prompt);
+
+      inputRow.hidden = false;
+      inputEl.disabled = false;
+      sendBtn.disabled = false;
+      inputEl.placeholder = 'ورودی را وارد کنید...';
+      inputEl.focus();
+
+      return new Promise(resolve => {
+        waitingInput = resolve;
+      });
+    }
+
+    // ارسال ورودی کاربر
+    function submitInput() {
+      if (!waitingInput) return;
+
+      const value = inputEl.value;
+      inputEl.value = '';
+
+      writeOutput(value + '\n');
+
+      const resolve = waitingInput;
+      waitingInput = null;
+
+      inputEl.disabled = true;
+      sendBtn.disabled = true;
+
+      resolve(value);
+    }
+
+    // اجرای واقعی برنامه پایتون
+
+    async function runPython() {
+      if (isRunning) return;
+
+      inputRow.hidden = true;
+      isRunning = true;
+      waitingInput = null;
+
+      outputEl.textContent = '';
+      inputEl.value = '';
+
+      runBtn.disabled = true;
+      inputEl.disabled = true;
+      sendBtn.disabled = true;
+
+      try {
+        if (typeof Sk === 'undefined' || !Sk.misceval || !Sk.builtinFiles) {
+          throw new Error('مفسر پایتون بارگذاری نشده است. اتصال اینترنت و بارگذاری فایل‌های Skulpt را بررسی کنید.');
+        }
+
+        Sk.configure({
+          output: writeOutput,
+          read: builtinRead,
+          inputfun: requestInput,
+          inputfunTakesPrompt: true
+        });
+
+        await Sk.misceval.asyncToPromise(() =>
+          Sk.importMainWithBody(
+            '<stdin>',
+            false,
+            PY_SOURCE,
+            true
+          )
+        );
+
+        writeOutput('\nبرنامه با موفقیت به پایان رسید.');
+
+      } catch (error) {
+        writeOutput('\nخطا در اجرای برنامه:\n');
+        writeOutput(String(error));
+
+      } finally {
+        isRunning = false;
+        waitingInput = null;
+
+        inputEl.disabled = true;
+        sendBtn.disabled = true;
+        inputRow.hidden = true;
+        runBtn.disabled = false;
+
+        inputEl.placeholder = 'برای اجرای مجدد، دکمه اجرا را بزنید';
+      }
+    }
+
+    // رویدادهای دکمه‌ها
+    runBtn.addEventListener('click', runPython);
+
+    sendBtn.addEventListener('click', submitInput);
+
+    inputEl.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        submitInput();
+      }
+    });
+
+    // وضعیت اولیه
+    inputEl.disabled = true;
+    sendBtn.disabled = true;
+
+  </script>
+
+
+
+  <script>
+    const bubble = document.getElementById("nameBubble");
+
+    const physics = {
+      x: 0,
+      y: 0,
+
+      vx: 0,
+      vy: 0,
+
+      radius: 72,
+
+      gravity: 1800,
+      restitution: 0.72,
+
+      airResistance: 0.999,
+
+      dragging: false,
+
+      squashX: 1,
+      squashY: 1,
+
+      scaleX: 1,
+      scaleY: 1,
+
+      angle: 0,
+      angularVelocity: 0,
+
+      lastPointerX: 0,
+      lastPointerY: 0,
+      lastPointerTime: 0,
+
+      pointerVX: 0,
+      pointerVY: 0
+    };
+
+    let previousFrame = 0;
+
+
+    // ابعاد صفحه
+    function getBounds() {
+      return {
+        width: window.innerWidth,
+        height: window.innerHeight
+      };
+    }
+
+
+    // محدود کردن مقدار
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+
+    // نمایش حباب
+    function render() {
+      bubble.style.left = physics.x + "px";
+      bubble.style.top = physics.y + "px";
+
+      bubble.style.transform = `
+        translate(-50%, -50%)
+        rotate(${physics.angle}rad)
+        scale(${physics.scaleX}, ${physics.scaleY})
+    `;
+    }
+
+
+    // شروع حباب در مرکز صفحه
+    function initialize() {
+      physics.radius = bubble.offsetWidth / 2;
+
+      const bounds = getBounds();
+
+      physics.x = bounds.width / 2;
+      physics.y = bounds.height / 2;
+
+      render();
+    }
+
+
+    // تغییر شکل هنگام برخورد
+    function impact(axis, strength) {
+      const amount = clamp(strength / 1200, 0, 0.35);
+
+      if (axis === "x") {
+        physics.squashX = 1 - amount;
+        physics.squashY = 1 + amount * 0.65;
+      } else {
+        physics.squashX = 1 + amount * 0.65;
+        physics.squashY = 1 - amount;
+      }
+
+      physics.angularVelocity +=
+        (Math.random() - 0.5) * amount * 2.5;
+    }
+
+
+    // گرفتن حباب
+    bubble.addEventListener("pointerdown", event => {
+
+      event.preventDefault();
+
+      physics.dragging = true;
+
+      bubble.setPointerCapture(event.pointerId);
+
+      physics.lastPointerX = event.clientX;
+      physics.lastPointerY = event.clientY;
+
+      physics.lastPointerTime = performance.now();
+
+      physics.pointerVX = 0;
+      physics.pointerVY = 0;
+
+      physics.vx = 0;
+      physics.vy = 0;
+
+      physics.angularVelocity = 0;
+    });
+
+
+    // حرکت دادن حباب
+    bubble.addEventListener("pointermove", event => {
+
+      if (!physics.dragging) return;
+
+      event.preventDefault();
+
+      const now = performance.now();
+
+      const dt = Math.max(
+        0.001,
+        (now - physics.lastPointerTime) / 1000
+      );
+
+      const dx = event.clientX - physics.lastPointerX;
+      const dy = event.clientY - physics.lastPointerY;
+
+      const instantVX = dx / dt;
+      const instantVY = dy / dt;
+
+      physics.pointerVX =
+        physics.pointerVX * 0.65 + instantVX * 0.35;
+
+      physics.pointerVY =
+        physics.pointerVY * 0.65 + instantVY * 0.35;
+
+      physics.x = event.clientX;
+      physics.y = event.clientY;
+
+      const bounds = getBounds();
+
+      physics.x = clamp(
+        physics.x,
+        physics.radius,
+        bounds.width - physics.radius
+      );
+
+      physics.y = clamp(
+        physics.y,
+        physics.radius,
+        bounds.height - physics.radius
+      );
+
+      physics.angle += dx * 0.002;
+
+      physics.lastPointerX = event.clientX;
+      physics.lastPointerY = event.clientY;
+
+      physics.lastPointerTime = now;
+
+      render();
+    });
+
+
+    // رها کردن حباب
+    function releaseBubble() {
+
+      if (!physics.dragging) return;
+
+      physics.dragging = false;
+
+      physics.vx = clamp(
+        physics.pointerVX,
+        -2200,
+        2200
+      );
+
+      physics.vy = clamp(
+        physics.pointerVY,
+        -2200,
+        2200
+      );
+
+      physics.angularVelocity =
+        clamp(physics.vx / 3000, -2, 2);
+    }
+
+    bubble.addEventListener("pointerup", releaseBubble);
+    bubble.addEventListener("pointercancel", releaseBubble);
+
+
+    // محاسبه فیزیک حباب
+    function update(dt) {
+
+      const p = physics;
+      const bounds = getBounds();
+      const r = p.radius;
+
+      // گرانش
+      p.vy += p.gravity * dt;
+
+      // مقاومت هوا
+      const air = Math.pow(p.airResistance, dt * 60);
+
+      p.vx *= air;
+      p.vy *= air;
+
+      // حرکت
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      // چرخش
+      p.angle += p.angularVelocity * dt;
+
+      p.angularVelocity *= Math.pow(0.985, dt * 60);
+
+
+      // برخورد با دیواره چپ
+      if (p.x - r < 0) {
+
+        p.x = r;
+
+        p.vx = Math.abs(p.vx) * p.restitution;
+
+        impact("x", Math.abs(p.vx));
+      }
+
+
+      // برخورد با دیواره راست
+      if (p.x + r > bounds.width) {
+
+        p.x = bounds.width - r;
+
+        p.vx = -Math.abs(p.vx) * p.restitution;
+
+        impact("x", Math.abs(p.vx));
+      }
+
+
+      // برخورد با سقف
+      if (p.y - r < 0) {
+
+        p.y = r;
+
+        p.vy = Math.abs(p.vy) * p.restitution;
+
+        impact("y", Math.abs(p.vy));
+      }
+
+
+      // برخورد با کف
+      if (p.y + r > bounds.height) {
+
+        p.y = bounds.height - r;
+
+        const impactSpeed = Math.abs(p.vy);
+
+        if (impactSpeed > 100) {
+
+          p.vy = -impactSpeed * p.restitution;
+
+          impact("y", impactSpeed);
+
+        } else {
+
+          p.vy = 0;
+        }
+
+        p.vx *= Math.pow(0.90, dt * 60);
+
+        p.angularVelocity += p.vx * 0.00008;
+      }
+
+
+      // برگشت تدریجی شکل حباب به حالت عادی
+      const recovery = Math.min(1, dt * 12);
+
+      p.squashX += (1 - p.squashX) * recovery;
+      p.squashY += (1 - p.squashY) * recovery;
+
+      p.scaleX = p.squashX;
+      p.scaleY = p.squashY;
+
+
+      // توقف حرکت‌های بسیار کوچک
+      if (Math.abs(p.vx) < 2) {
+        p.vx = 0;
+      }
+
+      if (
+        Math.abs(p.vy) < 2 &&
+        p.y + r >= bounds.height - 1
+      ) {
+        p.vy = 0;
+      }
+
+      if (Math.abs(p.angularVelocity) < 0.01) {
+        p.angularVelocity = 0;
+      }
+    }
+
+
+    // حلقه انیمیشن
+    function animate(timestamp) {
+
+      if (!previousFrame) {
+        previousFrame = timestamp;
+      }
+
+      let dt = (timestamp - previousFrame) / 1000;
+
+      previousFrame = timestamp;
+
+      dt = Math.min(dt, 0.033);
+
+      if (!physics.dragging) {
+
+        const steps = 2;
+        const stepTime = dt / steps;
+
+        for (let i = 0; i < steps; i++) {
+          update(stepTime);
+        }
+
+        render();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+
+    // تغییر اندازه پنجره
+    window.addEventListener("resize", () => {
+
+      const bounds = getBounds();
+
+      physics.x = clamp(
+        physics.x,
+        physics.radius,
+        bounds.width - physics.radius
+      );
+
+      physics.y = clamp(
+        physics.y,
+        physics.radius,
+        bounds.height - physics.radius
+      );
+
+      render();
+    });
+
+
+    // شروع
+    initialize();
+
+    requestAnimationFrame(animate);
+  </script>
+
+</body>
+
+</html>

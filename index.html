@@ -450,6 +450,37 @@
     .name-bubble:active {
       cursor: grabbing;
     }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px auto 0;
+      padding: 13px 25px;
+      border-radius: 50px;
+
+      background: linear-gradient(135deg, #7567f8, #55c9d8);
+      color: white;
+
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+
+      text-decoration: none;
+      box-shadow: 0 7px 18px rgba(117, 103, 248, .22);
+
+      transition: .25s;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(117, 103, 248, .3);
+    }
+
+    .download-btn:active {
+      transform: scale(.97);
+    }
   </style>
 </head>
 
@@ -462,6 +493,7 @@
       <p class="sub">توضیح کامل تمرین، کد اصلی و یک اجرای زنده از همان برنامه در ادامه آمده است.</p>
       <!-- <span class="status">ظرفیت لیست در اجرای زنده: <b id="capCounter">۰ از ۱۰</b></span> -->
     </header>
+
 
     <article>
       <h2>مقدمه</h2>
@@ -503,7 +535,12 @@
       <p>این برنامه نمونه‌ای ساده از کاربرد لیست‌ها در برنامه‌نویسی است و نشان می‌دهد چگونه می‌توان اطلاعات را ذخیره
         کرد، به آن‌ها دسترسی داشت و آن‌ها را مدیریت کرد.</p>
     </article>
-
+    <div class="download-section">
+      <a href="توضیحات کد.docx" class="download-btn" download="توضحات کد.docx">
+        <span>⬇</span>
+        دانلود توضیحات تمرین (Word)
+      </a>
+    </div>
     <hr class="rule">
 
     <div class="workbench">
